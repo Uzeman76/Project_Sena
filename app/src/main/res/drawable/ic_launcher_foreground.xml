@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Chat bubble with brush stroke -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,32 C26.3,32 20,38.3 20,46 L20,62 C20,69.7 26.3,76 34,76 L38,76 L34,86 L49,76 L74,76 C81.7,76 88,69.7 88,62 L88,46 C88,38.3 81.7,32 74,32 Z" />
+    <!-- Brush / wave stroke inside bubble -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M33,58 C38,44 45,44 50,54 C55,64 62,64 70,47"
+        android:strokeColor="#FF6B5CE7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.5" />
+    <!-- Spark dot -->
+    <path
+        android:fillColor="#FFFF6584"
+        android:pathData="M74,42 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>
