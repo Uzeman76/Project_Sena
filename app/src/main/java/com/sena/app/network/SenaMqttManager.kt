@@ -2,8 +2,10 @@ package com.sena.app.network
 
 import android.util.Base64
 import com.sena.app.crypto.RoomCrypto
+import com.sena.app.model.AvatarConfig
 import com.sena.app.model.ConnectionStatus
 import com.sena.app.model.MessageType
+import com.sena.app.model.UserLocation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,7 +36,20 @@ data class IncomingPayload(
     val imageBase64: String? = null,
     val mediaBytes: ByteArray? = null,
     val durationSec: Int = 0,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val locationLabel: String? = null,
     val timestamp: Long
+)
+
+data class IncomingPresence(
+    val deviceId: String,
+    val displayName: String,
+    val avatar: AvatarConfig,
+    val isOnline: Boolean,
+    val lastSeen: Long,
+    val isLocationSharing: Boolean,
+    val location: UserLocation?
 )
 
 private class PendingMediaTransfer(
@@ -46,7 +61,9 @@ private class PendingMediaTransfer(
 
 class SenaMqttManager(
     private val deviceId: String,
-    private val onPayloadReceived: (roomCode: String, payload: IncomingPayload) -> Unit
+    private val buildPresenceJson: (online: Boolean) -> JSONObject,
+    private val onPayloadReceived: (roomCode: String, payload: IncomingPayload) -> Unit,
+    private val onPresenceReceived: (roomCode: String, presence: IncomingPresence) -> Unit
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -70,28 +87,34 @@ class SenaMqttManager(
     private var currentRoomCode: String? = null
 
     private var connectJob: Job? = null
+    private var heartbeatJob: Job? = null
 
     fun connect(roomCode: String) {
         val normalized = RoomCrypto.normalizeRoomCode(roomCode)
         if (normalized.isBlank()) return
         if (currentRoomCode == normalized && client?.isConnected == true) {
             _status.value = ConnectionStatus.CONNECTED
+            scope.launch {
+                publishCurrentPresence(normalized, online = true)
+            }
             return
         }
 
         disconnect()
         currentRoomCode = normalized
-        val topic = RoomCrypto.deriveTopic(normalized)
+        val msgTopic = RoomCrypto.deriveTopic(normalized)
+        val presenceWildcard = RoomCrypto.derivePresenceWildcardTopic(normalized)
 
         connectJob = scope.launch {
             var brokerIndex = 0
             while (isActive && currentRoomCode == normalized) {
                 val brokerUrl = brokers[brokerIndex % brokers.size]
                 _status.value = if (brokerIndex == 0) ConnectionStatus.CONNECTING else ConnectionStatus.RECONNECTING
-                val connected = tryConnectToBroker(brokerUrl, normalized, topic)
+                val connected = tryConnectToBroker(brokerUrl, normalized, msgTopic, presenceWildcard)
                 if (connected) {
                     _activeBroker.value = brokerUrl
                     _status.value = ConnectionStatus.CONNECTED
+                    startPresenceHeartbeat(normalized)
                     return@launch
                 }
                 brokerIndex++
@@ -100,15 +123,29 @@ class SenaMqttManager(
         }
     }
 
-    private fun tryConnectToBroker(brokerUrl: String, roomCode: String, topic: String): Boolean {
+    private fun tryConnectToBroker(
+        brokerUrl: String,
+        roomCode: String,
+        msgTopic: String,
+        presenceWildcard: String
+    ): Boolean {
         return try {
             val clientId = "sena_${deviceId}_${RoomCrypto.roomHash(roomCode).take(6)}"
             val mqttClient = MqttClient(brokerUrl, clientId, MemoryPersistence())
+            val myPresenceTopic = RoomCrypto.derivePresenceTopic(roomCode, deviceId)
 
             mqttClient.setCallback(object : MqttCallbackExtended {
                 override fun connectComplete(reconnect: Boolean, serverURI: String?) {
                     _status.value = ConnectionStatus.CONNECTED
-                    runCatching { mqttClient.subscribe(topic, 1) }
+                    if (reconnect) {
+                        scope.launch {
+                            runCatching {
+                                mqttClient.subscribe(arrayOf(msgTopic, presenceWildcard), intArrayOf(1, 1))
+                            }
+                            publishPresenceOnClient(mqttClient, roomCode, online = true)
+                            publishPresencePingOnClient(mqttClient, roomCode)
+                        }
+                    }
                 }
 
                 override fun connectionLost(cause: Throwable?) {
@@ -117,7 +154,7 @@ class SenaMqttManager(
                     }
                 }
 
-                override fun messageArrived(msgTopic: String?, message: MqttMessage?) {
+                override fun messageArrived(msgTopicReceived: String?, message: MqttMessage?) {
                     val bytes = message?.payload ?: return
                     val decrypted = RoomCrypto.decrypt(bytes, roomCode) ?: return
                     handleDecryptedMessage(roomCode, decrypted)
@@ -126,20 +163,84 @@ class SenaMqttManager(
                 override fun deliveryComplete(token: IMqttDeliveryToken?) = Unit
             })
 
+            val lwtOfflineJson = buildPresenceJson(false)
+            val lwtEncrypted = RoomCrypto.encrypt(lwtOfflineJson.toString(), roomCode)
+
             val options = MqttConnectOptions().apply {
                 isCleanSession = true
                 isAutomaticReconnect = true
                 connectionTimeout = 12
                 keepAliveInterval = 25
                 maxInflight = 100
+                setWill(myPresenceTopic, lwtEncrypted, 1, true)
             }
 
             mqttClient.connect(options)
-            mqttClient.subscribe(topic, 1)
+            mqttClient.subscribe(arrayOf(msgTopic, presenceWildcard), intArrayOf(1, 1))
             client = mqttClient
+            publishPresenceOnClient(mqttClient, roomCode, online = true)
+            publishPresencePingOnClient(mqttClient, roomCode)
             true
         } catch (_: Exception) {
             false
+        }
+    }
+
+    private fun startPresenceHeartbeat(roomCode: String) {
+        heartbeatJob?.cancel()
+        heartbeatJob = scope.launch {
+            while (isActive && currentRoomCode == roomCode) {
+                delay(HEARTBEAT_INTERVAL_MS)
+                val c = client
+                if (c != null && c.isConnected) {
+                    publishPresenceOnClient(c, roomCode, online = true)
+                }
+            }
+        }
+    }
+
+    fun broadcastPresenceNow() {
+        val room = currentRoomCode ?: return
+        scope.launch {
+            publishCurrentPresence(room, online = true)
+        }
+    }
+
+    private suspend fun publishCurrentPresence(roomCode: String, online: Boolean): Boolean = withContext(Dispatchers.IO) {
+        val c = client ?: return@withContext false
+        if (!c.isConnected) return@withContext false
+        publishPresenceOnClient(c, roomCode, online)
+    }
+
+    private fun publishPresenceOnClient(mqttClient: MqttClient, roomCode: String, online: Boolean): Boolean {
+        return try {
+            val json = buildPresenceJson(online)
+            val encrypted = RoomCrypto.encrypt(json.toString(), roomCode)
+            val topic = RoomCrypto.derivePresenceTopic(roomCode, deviceId)
+            val msg = MqttMessage(encrypted).apply {
+                qos = 1
+                isRetained = true
+            }
+            mqttClient.publish(topic, msg)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun publishPresencePingOnClient(mqttClient: MqttClient, roomCode: String) {
+        runCatching {
+            val json = JSONObject().apply {
+                put("kind", "PRESENCE_PING")
+                put("senderId", deviceId)
+                put("timestamp", System.currentTimeMillis())
+            }
+            val encrypted = RoomCrypto.encrypt(json.toString(), roomCode)
+            val msg = MqttMessage(encrypted).apply {
+                qos = 0
+                isRetained = false
+            }
+            mqttClient.publish(RoomCrypto.deriveTopic(roomCode), msg)
         }
     }
 
@@ -156,6 +257,29 @@ class SenaMqttManager(
             put("senderName", senderName)
             put("type", MessageType.TEXT.name)
             put("text", text)
+            put("timestamp", timestamp)
+        }
+        return publishJson(roomCode, json)
+    }
+
+    suspend fun publishLocationMessage(
+        roomCode: String,
+        messageId: String,
+        senderName: String,
+        latitude: Double,
+        longitude: Double,
+        label: String,
+        timestamp: Long
+    ): Boolean {
+        val json = JSONObject().apply {
+            put("id", messageId)
+            put("senderId", deviceId)
+            put("senderName", senderName)
+            put("type", MessageType.LOCATION.name)
+            put("text", label)
+            put("latitude", latitude)
+            put("longitude", longitude)
+            put("locationLabel", label)
             put("timestamp", timestamp)
         }
         return publishJson(roomCode, json)
@@ -255,13 +379,21 @@ class SenaMqttManager(
     fun disconnect() {
         connectJob?.cancel()
         connectJob = null
+        heartbeatJob?.cancel()
+        heartbeatJob = null
+        val oldRoom = currentRoomCode
         currentRoomCode = null
         pendingTransfers.clear()
         val old = client
         client = null
         scope.launch {
             runCatching {
-                if (old?.isConnected == true) old.disconnect()
+                if (old?.isConnected == true) {
+                    if (!oldRoom.isNullOrBlank()) {
+                        publishPresenceOnClient(old, oldRoom, online = false)
+                    }
+                    old.disconnect()
+                }
                 old?.close()
             }
         }
@@ -272,6 +404,23 @@ class SenaMqttManager(
         try {
             val obj = JSONObject(jsonText)
             val kind = obj.optString("kind", "")
+
+            if (kind == "PRESENCE") {
+                parsePresence(obj)?.let { presence ->
+                    onPresenceReceived(roomCode, presence)
+                }
+                return
+            }
+
+            if (kind == "PRESENCE_PING") {
+                val senderId = obj.optString("senderId", "")
+                if (senderId != deviceId && currentRoomCode == roomCode) {
+                    scope.launch {
+                        publishCurrentPresence(roomCode, online = true)
+                    }
+                }
+                return
+            }
 
             if (kind == "MEDIA_META") {
                 val senderId = obj.optString("senderId", "")
@@ -314,12 +463,58 @@ class SenaMqttManager(
                 return
             }
 
-            // Standard single-packet message (TEXT or DRAWING)
+            // Standard single-packet message (TEXT, DRAWING, LOCATION)
             parseSinglePayload(obj)?.let { parsed ->
                 onPayloadReceived(roomCode, parsed)
             }
         } catch (_: Exception) {
             // Ignore malformed packets
+        }
+    }
+
+    private fun parsePresence(obj: JSONObject): IncomingPresence? {
+        return try {
+            val senderId = obj.optString("deviceId", "").ifBlank { obj.optString("senderId", "") }
+            if (senderId.isBlank()) return null
+            val displayName = obj.optString("displayName", "Ami").ifBlank { "Ami" }
+            val avatarObj = obj.optJSONObject("avatar")
+            val avatar = if (avatarObj != null) {
+                AvatarConfig.fromJson(avatarObj)
+            } else {
+                AvatarConfig.defaultForSeed(senderId)
+            }
+            val online = obj.optBoolean("online", false)
+            val lastSeen = obj.optLong("lastSeen", System.currentTimeMillis())
+            val sharing = obj.optBoolean("isLocationSharing", false)
+            val locObj = obj.optJSONObject("location")
+            val location = if (sharing && locObj != null && locObj.has("lat") && locObj.has("lng")) {
+                val lat = locObj.optDouble("lat", Double.NaN)
+                val lng = locObj.optDouble("lng", Double.NaN)
+                if (!lat.isNaN() && !lng.isNaN()) {
+                    UserLocation(
+                        latitude = lat,
+                        longitude = lng,
+                        accuracyMeters = locObj.optDouble("acc", 0.0).toFloat(),
+                        updatedAt = locObj.optLong("updatedAt", lastSeen)
+                    )
+                } else {
+                    null
+                }
+            } else {
+                null
+            }
+
+            IncomingPresence(
+                deviceId = senderId,
+                displayName = displayName,
+                avatar = avatar,
+                isOnline = online,
+                lastSeen = lastSeen,
+                isLocationSharing = sharing && location != null,
+                location = location
+            )
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -346,6 +541,8 @@ class SenaMqttManager(
             val type = runCatching {
                 MessageType.valueOf(obj.optString("type", MessageType.TEXT.name))
             }.getOrDefault(MessageType.TEXT)
+            val lat = if (obj.has("latitude") && !obj.isNull("latitude")) obj.optDouble("latitude") else null
+            val lng = if (obj.has("longitude") && !obj.isNull("longitude")) obj.optDouble("longitude") else null
             IncomingPayload(
                 id = obj.getString("id"),
                 senderId = obj.optString("senderId", ""),
@@ -353,10 +550,17 @@ class SenaMqttManager(
                 type = type,
                 text = obj.optString("text", ""),
                 imageBase64 = obj.optString("imageBase64", "").takeIf { it.isNotBlank() },
+                latitude = lat?.takeIf { !it.isNaN() },
+                longitude = lng?.takeIf { !it.isNaN() },
+                locationLabel = obj.optString("locationLabel", "").takeIf { it.isNotBlank() },
                 timestamp = obj.optLong("timestamp", System.currentTimeMillis())
             )
         } catch (_: Exception) {
             null
         }
+    }
+
+    companion object {
+        private const val HEARTBEAT_INTERVAL_MS = 25_000L
     }
 }

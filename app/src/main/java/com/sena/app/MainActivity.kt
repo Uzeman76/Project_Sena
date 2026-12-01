@@ -19,14 +19,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import com.sena.app.model.ThemeMode
 import com.sena.app.service.SenaConnectionService
+import com.sena.app.ui.screens.AvatarEditorScreen
 import com.sena.app.ui.screens.ChatScreen
 import com.sena.app.ui.screens.DrawingScreen
+import com.sena.app.ui.screens.FocusedLocationPin
+import com.sena.app.ui.screens.MapScreen
 import com.sena.app.ui.screens.PairingScreen
 import com.sena.app.ui.theme.SenaTheme
 import com.sena.app.util.MediaProcessor
@@ -38,7 +42,9 @@ import kotlinx.coroutines.withContext
 private enum class AppScreen {
     PAIRING,
     CHAT,
-    DRAWING
+    DRAWING,
+    MAP,
+    AVATAR_EDITOR
 }
 
 private enum class PendingCameraAction {
@@ -46,14 +52,45 @@ private enum class PendingCameraAction {
     VIDEO
 }
 
+private enum class PendingLocationAction {
+    START_LIVE_SHARING,
+    SEND_SINGLE_LOCATION
+}
+
 class MainActivity : ComponentActivity() {
     private val snackbarMessageFlow = MutableStateFlow<String?>(null)
     private var pendingCameraAction: PendingCameraAction? = null
+    private var pendingLocationAction: PendingLocationAction? = null
     private var pendingCaptureUri: Uri? = null
 
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { /* Continue smoothly either way */ }
+
+    private val locationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        runCatching {
+            val action = pendingLocationAction
+            pendingLocationAction = null
+            val app = application as SenaApplication
+            val granted = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+                permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true ||
+                app.locationSharingManager.hasLocationPermission()
+
+            if (granted) {
+                when (action) {
+                    PendingLocationAction.START_LIVE_SHARING -> startLiveLocationSharingInternal()
+                    PendingLocationAction.SEND_SINGLE_LOCATION -> sendCurrentLocationMessageInternal()
+                    null -> startLiveLocationSharingInternal()
+                }
+            } else {
+                snackbarMessageFlow.value = "Autorisation de localisation refusée."
+            }
+        }.onFailure {
+            snackbarMessageFlow.value = "Erreur lors de l'activation de la localisation."
+        }
+    }
 
     private val cameraPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -106,34 +143,55 @@ class MainActivity : ComponentActivity() {
         if (uri != null) handleSelectedVideo(uri)
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        pendingLocationAction?.let { outState.putString(STATE_PENDING_LOC_ACTION, it.name) }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        savedInstanceState?.getString(STATE_PENDING_LOC_ACTION)?.let { savedName ->
+            pendingLocationAction = runCatching { PendingLocationAction.valueOf(savedName) }.getOrNull()
+        }
 
         val app = application as SenaApplication
 
         setContent {
             val scope = rememberCoroutineScope()
             var themeMode by remember { mutableStateOf(app.preferences.themeMode) }
-            var currentRoomCode by remember { mutableStateOf(app.preferences.roomCode) }
-            var currentScreen by remember {
+            var currentRoomCode by rememberSaveable { mutableStateOf(app.preferences.roomCode) }
+            var pairingDraftName by rememberSaveable { mutableStateOf(app.preferences.displayName) }
+            var pairingDraftCode by rememberSaveable { mutableStateOf(app.preferences.roomCode) }
+            var currentScreenName by rememberSaveable {
                 mutableStateOf(
                     if (app.preferences.roomCode.isNotBlank() && app.preferences.displayName.isNotBlank()) {
-                        AppScreen.CHAT
+                        AppScreen.CHAT.name
                     } else {
-                        AppScreen.PAIRING
+                        AppScreen.PAIRING.name
                     }
                 )
             }
+            var avatarReturnScreenName by rememberSaveable { mutableStateOf(AppScreen.CHAT.name) }
+            var mapFocusMemberId by rememberSaveable { mutableStateOf<String?>(null) }
+            var mapFocusedPin by remember { mutableStateOf<FocusedLocationPin?>(null) }
 
-            if (currentScreen == AppScreen.CHAT && currentRoomCode.isNotBlank()) {
+            val currentScreen = runCatching { AppScreen.valueOf(currentScreenName) }.getOrDefault(AppScreen.CHAT)
+            val avatarReturnScreen = runCatching { AppScreen.valueOf(avatarReturnScreenName) }.getOrDefault(AppScreen.CHAT)
+
+            if (currentScreen != AppScreen.PAIRING && currentRoomCode.isNotBlank()) {
                 LaunchedEffect(currentRoomCode) {
                     requestNotificationPermissionIfNeeded()
+                    app.connectToRoom(currentRoomCode)
                     SenaConnectionService.start(this@MainActivity, currentRoomCode)
                 }
             }
 
             val messages by app.repository.messages.collectAsState()
+            val roomMembers by app.roomMembers.collectAsState()
+            val avatarConfig by app.avatarConfig.collectAsState()
+            val isLocationSharing by app.locationSharingManager.isSharing.collectAsState()
             val connectionStatus by app.mqttManager.status.collectAsState()
             val uploadState by app.uploadState.collectAsState()
             val snackbarMessage by snackbarMessageFlow.collectAsState()
@@ -152,17 +210,27 @@ class MainActivity : ComponentActivity() {
                 when (currentScreen) {
                     AppScreen.PAIRING -> {
                         PairingScreen(
-                            initialName = app.preferences.displayName,
-                            initialRoomCode = currentRoomCode,
+                            initialName = pairingDraftName,
+                            initialRoomCode = pairingDraftCode,
+                            avatarConfig = avatarConfig,
                             themeMode = themeMode,
                             onToggleTheme = toggleTheme,
+                            onOpenAvatarEditor = { draftName, draftCode ->
+                                pairingDraftName = draftName
+                                pairingDraftCode = draftCode
+                                avatarReturnScreenName = AppScreen.PAIRING.name
+                                currentScreenName = AppScreen.AVATAR_EDITOR.name
+                            },
                             onJoinRoom = { name, code ->
+                                pairingDraftName = name
+                                pairingDraftCode = code
                                 app.preferences.displayName = name
                                 app.preferences.roomCode = code
                                 currentRoomCode = code
                                 requestNotificationPermissionIfNeeded()
+                                app.connectToRoom(code)
                                 SenaConnectionService.start(this@MainActivity, code)
-                                currentScreen = AppScreen.CHAT
+                                currentScreenName = AppScreen.CHAT.name
                             }
                         )
                     }
@@ -171,6 +239,8 @@ class MainActivity : ComponentActivity() {
                         ChatScreen(
                             roomCode = currentRoomCode,
                             messages = messages,
+                            roomMembers = roomMembers,
+                            isLocationSharing = isLocationSharing,
                             connectionStatus = connectionStatus,
                             uploadState = uploadState,
                             snackbarMessage = snackbarMessage,
@@ -183,7 +253,19 @@ class MainActivity : ComponentActivity() {
                                 }
                             },
                             onOpenDrawing = {
-                                currentScreen = AppScreen.DRAWING
+                                currentScreenName = AppScreen.DRAWING.name
+                            },
+                            onOpenMap = { focusId, pin ->
+                                mapFocusMemberId = focusId
+                                mapFocusedPin = pin
+                                currentScreenName = AppScreen.MAP.name
+                            },
+                            onOpenAvatarEditor = {
+                                avatarReturnScreenName = AppScreen.CHAT.name
+                                currentScreenName = AppScreen.AVATAR_EDITOR.name
+                            },
+                            onSendCurrentLocation = {
+                                requestLocationAndRun(PendingLocationAction.SEND_SINGLE_LOCATION)
                             },
                             onTakePhoto = { requestCameraAndRun(PendingCameraAction.PHOTO) },
                             onRecordVideo = { requestCameraAndRun(PendingCameraAction.VIDEO) },
@@ -193,25 +275,80 @@ class MainActivity : ComponentActivity() {
                                 app.repository.clearRoomHistory(currentRoomCode)
                             },
                             onLeaveRoom = {
+                                app.leaveCurrentRoom()
                                 SenaConnectionService.stop(this@MainActivity)
-                                app.preferences.clearRoom()
                                 currentRoomCode = ""
-                                currentScreen = AppScreen.PAIRING
+                                pairingDraftCode = ""
+                                currentScreenName = AppScreen.PAIRING.name
                             }
                         )
                     }
 
                     AppScreen.DRAWING -> {
                         BackHandler {
-                            currentScreen = AppScreen.CHAT
+                            currentScreenName = AppScreen.CHAT.name
                         }
                         DrawingScreen(
-                            onBack = { currentScreen = AppScreen.CHAT },
+                            onBack = { currentScreenName = AppScreen.CHAT.name },
                             onSendDrawing = { caption, imageBytes ->
                                 scope.launch {
                                     app.sendDrawingMessage(currentRoomCode, caption, imageBytes)
-                                    currentScreen = AppScreen.CHAT
+                                    currentScreenName = AppScreen.CHAT.name
                                 }
+                            }
+                        )
+                    }
+
+                    AppScreen.MAP -> {
+                        BackHandler {
+                            mapFocusMemberId = null
+                            mapFocusedPin = null
+                            currentScreenName = AppScreen.CHAT.name
+                        }
+                        MapScreen(
+                            roomCode = currentRoomCode,
+                            members = roomMembers,
+                            isLocationSharing = isLocationSharing,
+                            initialFocusMemberId = mapFocusMemberId,
+                            focusedPin = mapFocusedPin,
+                            themeMode = themeMode,
+                            snackbarMessage = snackbarMessage,
+                            onSnackbarConsumed = { snackbarMessageFlow.value = null },
+                            onBack = {
+                                mapFocusMemberId = null
+                                mapFocusedPin = null
+                                currentScreenName = AppScreen.CHAT.name
+                            },
+                            onToggleLocationSharing = { enable ->
+                                if (enable) {
+                                    requestLocationAndRun(PendingLocationAction.START_LIVE_SHARING)
+                                } else {
+                                    app.stopLocationSharing(clearPreference = true)
+                                    snackbarMessageFlow.value = "Partage de position arrêté."
+                                }
+                            },
+                            onSendCurrentLocationToChat = {
+                                requestLocationAndRun(PendingLocationAction.SEND_SINGLE_LOCATION)
+                            },
+                            onOpenAvatarEditor = {
+                                avatarReturnScreenName = AppScreen.MAP.name
+                                currentScreenName = AppScreen.AVATAR_EDITOR.name
+                            }
+                        )
+                    }
+
+                    AppScreen.AVATAR_EDITOR -> {
+                        BackHandler {
+                            currentScreenName = avatarReturnScreen.name
+                        }
+                        AvatarEditorScreen(
+                            initialAvatar = avatarConfig,
+                            displayName = pairingDraftName.ifBlank { app.preferences.displayName },
+                            onBack = { currentScreenName = avatarReturnScreen.name },
+                            onSave = { updated ->
+                                app.updateMyAvatar(updated)
+                                snackbarMessageFlow.value = "Avatar enregistré !"
+                                currentScreenName = avatarReturnScreen.name
                             }
                         )
                     }
@@ -228,6 +365,72 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         (application as SenaApplication).isAppInForeground = false
         super.onStop()
+    }
+
+    private fun requestLocationAndRun(action: PendingLocationAction) {
+        val app = application as SenaApplication
+        if (app.locationSharingManager.hasLocationPermission()) {
+            when (action) {
+                PendingLocationAction.START_LIVE_SHARING -> startLiveLocationSharingInternal()
+                PendingLocationAction.SEND_SINGLE_LOCATION -> sendCurrentLocationMessageInternal()
+            }
+        } else {
+            pendingLocationAction = action
+            runCatching {
+                locationPermissionLauncher.launch(
+                    arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    )
+                )
+            }.onFailure {
+                snackbarMessageFlow.value = "Impossible d'ouvrir la demande de localisation."
+            }
+        }
+    }
+
+    private fun startLiveLocationSharingInternal() {
+        val app = application as SenaApplication
+        if (!app.locationSharingManager.isLocationProviderEnabled()) {
+            snackbarMessageFlow.value = "Active le GPS du téléphone pour partager ta position."
+            return
+        }
+        val started = runCatching { app.startLocationSharing() }.getOrDefault(false)
+        snackbarMessageFlow.value = if (started) {
+            "Partage de position en direct activé !"
+        } else {
+            "Impossible de démarrer la localisation."
+        }
+    }
+
+    private fun sendCurrentLocationMessageInternal() {
+        val app = application as SenaApplication
+        val roomCode = app.preferences.roomCode
+        if (roomCode.isBlank()) return
+        if (!app.locationSharingManager.isLocationProviderEnabled()) {
+            snackbarMessageFlow.value = "Active le GPS du téléphone pour envoyer ta position."
+            return
+        }
+        snackbarMessageFlow.value = "Recherche de ta position..."
+        app.locationSharingManager.fetchCurrentLocationOnce { loc ->
+            if (loc == null) {
+                snackbarMessageFlow.value = "Impossible d'obtenir ta position actuelle."
+                return@fetchCurrentLocationOnce
+            }
+            lifecycleScope.launch {
+                val ok = app.sendLocationMessage(
+                    roomCode = roomCode,
+                    latitude = loc.latitude,
+                    longitude = loc.longitude,
+                    label = "Position actuelle"
+                )
+                snackbarMessageFlow.value = if (ok) {
+                    "Position envoyée dans le salon !"
+                } else {
+                    "Position enregistrée en local, vérifie ta connexion."
+                }
+            }
+        }
     }
 
     private fun requestCameraAndRun(action: PendingCameraAction) {
@@ -324,8 +527,14 @@ class MainActivity : ComponentActivity() {
                 Manifest.permission.POST_NOTIFICATIONS
             ) == PackageManager.PERMISSION_GRANTED
             if (!granted) {
-                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                runCatching {
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
             }
         }
+    }
+
+    companion object {
+        private const val STATE_PENDING_LOC_ACTION = "state_pending_loc_action"
     }
 }

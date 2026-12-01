@@ -1,6 +1,7 @@
 package com.sena.app.data
 
 import android.content.Context
+import com.sena.app.model.AvatarConfig
 import com.sena.app.model.ThemeMode
 import java.util.UUID
 
@@ -33,6 +34,21 @@ class SenaPreferences(context: Context) {
         }
         set(value) = prefs.edit().putString(KEY_THEME_MODE, value.name).apply()
 
+    var avatarConfig: AvatarConfig
+        get() {
+            val raw = prefs.getString(KEY_AVATAR_CONFIG, null)
+            return if (raw.isNullOrBlank()) {
+                AvatarConfig.defaultForSeed(deviceId)
+            } else {
+                AvatarConfig.fromJsonString(raw)
+            }
+        }
+        set(value) = prefs.edit().putString(KEY_AVATAR_CONFIG, value.toJsonString()).apply()
+
+    var locationSharingEnabled: Boolean
+        get() = prefs.getBoolean(KEY_LOCATION_SHARING, false)
+        set(value) = prefs.edit().putBoolean(KEY_LOCATION_SHARING, value).apply()
+
     fun clearRoom() {
         prefs.edit().remove(KEY_ROOM_CODE).apply()
     }
@@ -42,5 +58,7 @@ class SenaPreferences(context: Context) {
         private const val KEY_DISPLAY_NAME = "display_name"
         private const val KEY_ROOM_CODE = "room_code"
         private const val KEY_THEME_MODE = "theme_mode"
+        private const val KEY_AVATAR_CONFIG = "avatar_config"
+        private const val KEY_LOCATION_SHARING = "location_sharing"
     }
 }

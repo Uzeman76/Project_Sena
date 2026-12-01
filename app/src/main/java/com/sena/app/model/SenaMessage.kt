@@ -4,7 +4,8 @@ enum class MessageType {
     TEXT,
     DRAWING,
     PHOTO,
-    VIDEO
+    VIDEO,
+    LOCATION
 }
 
 enum class ConnectionStatus {
@@ -30,6 +31,9 @@ data class SenaMessage(
     val imagePath: String? = null,
     val mediaPath: String? = null,
     val durationSec: Int = 0,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val locationLabel: String? = null,
     val timestamp: Long = System.currentTimeMillis(),
     val isFromMe: Boolean = false
 )

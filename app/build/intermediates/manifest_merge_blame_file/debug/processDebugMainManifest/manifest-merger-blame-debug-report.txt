@@ -1,191 +1,231 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.sena.app"
-4    android:versionCode="2"
-5    android:versionName="1.1.0" >
+4    android:versionCode="4"
+5    android:versionName="1.2.0" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="26"
 9        android:targetSdkVersion="34" />
 10
 11    <uses-feature
-11-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:4:5-6:36
+11-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:4:5-6:36
 12        android:name="android.hardware.camera"
-12-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:5:9-47
+12-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:5:9-47
 13        android:required="false" />
-13-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:6:9-33
+13-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:6:9-33
 14
 15    <uses-permission android:name="android.permission.INTERNET" />
-15-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:8:5-67
-15-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:8:22-64
+15-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:8:5-67
+15-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:8:22-64
 16    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-16-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:9:5-79
-16-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:9:22-76
-17    <uses-permission android:name="android.permission.CAMERA" />
-17-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:10:5-65
-17-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:10:22-62
-18    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-18-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:11:5-77
-18-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:11:22-74
-19    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-19-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:12:5-77
-19-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:12:22-74
-20    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-20-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:13:5-87
-20-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:13:22-84
-21    <uses-permission android:name="android.permission.VIBRATE" />
-21-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:14:5-66
-21-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:14:22-63
-22    <uses-permission
-22-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:15:5-17:38
-23        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-23-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:16:9-65
-24        android:maxSdkVersion="28" />
-24-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:17:9-35
-25
-26    <permission
-26-->[androidx.core:core:1.13.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
-27        android:name="com.sena.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-27-->[androidx.core:core:1.13.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
-28        android:protectionLevel="signature" />
-28-->[androidx.core:core:1.13.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
-29
-30    <uses-permission android:name="com.sena.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-30-->[androidx.core:core:1.13.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
-30-->[androidx.core:core:1.13.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+16-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:9:5-79
+16-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:9:22-76
+17    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+17-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:10:5-79
+17-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:10:22-76
+18    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+18-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:11:5-81
+18-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:11:22-78
+19    <uses-permission android:name="android.permission.CAMERA" />
+19-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:12:5-65
+19-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:12:22-62
+20    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+20-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:13:5-77
+20-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:13:22-74
+21    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+21-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:14:5-77
+21-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:14:22-74
+22    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+22-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:15:5-87
+22-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:15:22-84
+23    <uses-permission android:name="android.permission.VIBRATE" />
+23-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:16:5-66
+23-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:16:22-63
+24    <uses-permission
+24-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:17:5-19:38
+25        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+25-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:18:9-65
+26        android:maxSdkVersion="28" />
+26-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:19:9-35
+27
+28    <permission
+28-->[androidx.core:core:1.13.1] C:\Users\justi\.gradle\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+29        android:name="com.sena.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+29-->[androidx.core:core:1.13.1] C:\Users\justi\.gradle\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+30        android:protectionLevel="signature" />
+30-->[androidx.core:core:1.13.1] C:\Users\justi\.gradle\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
 31
-32    <application
-32-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:19:5-53:19
-33        android:name="com.sena.app.SenaApplication"
-33-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:20:9-40
-34        android:allowBackup="true"
-34-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:21:9-35
-35        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-35-->[androidx.core:core:1.13.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
-36        android:debuggable="true"
-37        android:extractNativeLibs="false"
-38        android:icon="@mipmap/ic_launcher"
-38-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:22:9-43
-39        android:label="@string/app_name"
-39-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:23:9-41
-40        android:roundIcon="@mipmap/ic_launcher"
-40-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:24:9-48
-41        android:supportsRtl="true"
-41-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:25:9-35
-42        android:theme="@style/Theme.Sena" >
-42-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:26:9-42
-43        <activity
-43-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:28:9-37:20
-44            android:name="com.sena.app.MainActivity"
-44-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:29:13-41
-45            android:exported="true"
-45-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:30:13-36
-46            android:launchMode="singleTop"
-46-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:31:13-43
-47            android:windowSoftInputMode="adjustResize" >
-47-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:32:13-55
-48            <intent-filter>
-48-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:33:13-36:29
-49                <action android:name="android.intent.action.MAIN" />
-49-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:34:17-69
-49-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:34:25-66
-50
-51                <category android:name="android.intent.category.LAUNCHER" />
-51-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:35:17-77
-51-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:35:27-74
-52            </intent-filter>
-53        </activity>
-54
-55        <service
-55-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:39:9-42:56
-56            android:name="com.sena.app.service.SenaConnectionService"
-56-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:40:13-58
-57            android:exported="false"
-57-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:41:13-37
-58            android:foregroundServiceType="dataSync" />
-58-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:42:13-53
-59
-60        <provider
-61            android:name="androidx.core.content.FileProvider"
-61-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:45:13-62
-62            android:authorities="com.sena.app.fileprovider"
-62-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:46:13-64
-63            android:exported="false"
-63-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:47:13-37
-64            android:grantUriPermissions="true" >
-64-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:48:13-47
-65            <meta-data
-65-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:49:13-51:54
-66                android:name="android.support.FILE_PROVIDER_PATHS"
-66-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:50:17-67
-67                android:resource="@xml/file_paths" />
-67-->D:\AndroidDev\Sena\app\src\main\AndroidManifest.xml:51:17-51
-68        </provider>
-69        <provider
-69-->[androidx.emoji2:emoji2:1.3.0] D:\AndroidDev\gradle-home\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-70            android:name="androidx.startup.InitializationProvider"
-70-->[androidx.emoji2:emoji2:1.3.0] D:\AndroidDev\gradle-home\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
-71            android:authorities="com.sena.app.androidx-startup"
-71-->[androidx.emoji2:emoji2:1.3.0] D:\AndroidDev\gradle-home\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
-72            android:exported="false" >
-72-->[androidx.emoji2:emoji2:1.3.0] D:\AndroidDev\gradle-home\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
-73            <meta-data
-73-->[androidx.emoji2:emoji2:1.3.0] D:\AndroidDev\gradle-home\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-74                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-74-->[androidx.emoji2:emoji2:1.3.0] D:\AndroidDev\gradle-home\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-75                android:value="androidx.startup" />
-75-->[androidx.emoji2:emoji2:1.3.0] D:\AndroidDev\gradle-home\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-76            <meta-data
-76-->[androidx.lifecycle:lifecycle-process:2.8.6] D:\AndroidDev\gradle-home\caches\8.9\transforms\e902c3dc4e89450113db2af2b96c4dc6\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:29:13-31:52
-77                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-77-->[androidx.lifecycle:lifecycle-process:2.8.6] D:\AndroidDev\gradle-home\caches\8.9\transforms\e902c3dc4e89450113db2af2b96c4dc6\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:30:17-78
-78                android:value="androidx.startup" />
-78-->[androidx.lifecycle:lifecycle-process:2.8.6] D:\AndroidDev\gradle-home\caches\8.9\transforms\e902c3dc4e89450113db2af2b96c4dc6\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:31:17-49
-79            <meta-data
-79-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
-80                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-80-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
-81                android:value="androidx.startup" />
-81-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
-82        </provider>
-83
-84        <receiver
-84-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
-85            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-85-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
-86            android:directBootAware="false"
-86-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
-87            android:enabled="true"
-87-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
-88            android:exported="true"
-88-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
-89            android:permission="android.permission.DUMP" >
-89-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
-90            <intent-filter>
-90-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
-91                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-91-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
-91-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
-92            </intent-filter>
-93            <intent-filter>
-93-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
-94                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-94-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
-94-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
-95            </intent-filter>
-96            <intent-filter>
-96-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
-97                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-97-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
-97-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
-98            </intent-filter>
-99            <intent-filter>
-99-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
-100                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-100-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
-100-->[androidx.profileinstaller:profileinstaller:1.3.1] D:\AndroidDev\gradle-home\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
-101            </intent-filter>
-102        </receiver>
-103    </application>
-104
-105</manifest>
+32    <uses-permission android:name="com.sena.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+32-->[androidx.core:core:1.13.1] C:\Users\justi\.gradle\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+32-->[androidx.core:core:1.13.1] C:\Users\justi\.gradle\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+33
+34    <supports-screens
+34-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:9:5-12:40
+35        android:anyDensity="true"
+35-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:10:9-34
+36        android:largeScreens="true"
+36-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:11:9-36
+37        android:normalScreens="true" />
+37-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:12:9-37
+38
+39    <uses-feature
+39-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:14:5-16:36
+40        android:name="android.hardware.location.network"
+40-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:15:9-57
+41        android:required="false" />
+41-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:16:9-33
+42    <uses-feature
+42-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:17:5-19:36
+43        android:name="android.hardware.location.gps"
+43-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:18:9-53
+44        android:required="false" />
+44-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:19:9-33
+45    <uses-feature
+45-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:20:5-22:36
+46        android:name="android.hardware.telephony"
+46-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:21:9-50
+47        android:required="false" />
+47-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:22:9-33
+48    <uses-feature
+48-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:23:5-25:36
+49        android:name="android.hardware.wifi"
+49-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:24:9-45
+50        android:required="false" />
+50-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\justi\.gradle\caches\8.9\transforms\f3581b79c01c24fa6397235ab19bf30c\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:25:9-33
+51
+52    <application
+52-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:21:5-55:19
+53        android:name="com.sena.app.SenaApplication"
+53-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:22:9-40
+54        android:allowBackup="true"
+54-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:23:9-35
+55        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+55-->[androidx.core:core:1.13.1] C:\Users\justi\.gradle\caches\8.9\transforms\5cd7ad6226c423e75c5a3b7e2c03e406\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+56        android:debuggable="true"
+57        android:extractNativeLibs="false"
+58        android:icon="@mipmap/ic_launcher"
+58-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:24:9-43
+59        android:label="@string/app_name"
+59-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:25:9-41
+60        android:roundIcon="@mipmap/ic_launcher"
+60-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:26:9-48
+61        android:supportsRtl="true"
+61-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:27:9-35
+62        android:theme="@style/Theme.Sena" >
+62-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:28:9-42
+63        <activity
+63-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:30:9-39:20
+64            android:name="com.sena.app.MainActivity"
+64-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:31:13-41
+65            android:exported="true"
+65-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:32:13-36
+66            android:launchMode="singleTop"
+66-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:33:13-43
+67            android:windowSoftInputMode="adjustResize" >
+67-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:34:13-55
+68            <intent-filter>
+68-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:35:13-38:29
+69                <action android:name="android.intent.action.MAIN" />
+69-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:36:17-69
+69-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:36:25-66
+70
+71                <category android:name="android.intent.category.LAUNCHER" />
+71-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:37:17-77
+71-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:37:27-74
+72            </intent-filter>
+73        </activity>
+74
+75        <service
+75-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:41:9-44:56
+76            android:name="com.sena.app.service.SenaConnectionService"
+76-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:42:13-58
+77            android:exported="false"
+77-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:43:13-37
+78            android:foregroundServiceType="dataSync" />
+78-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:44:13-53
+79
+80        <provider
+81            android:name="androidx.core.content.FileProvider"
+81-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:47:13-62
+82            android:authorities="com.sena.app.fileprovider"
+82-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:48:13-64
+83            android:exported="false"
+83-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:49:13-37
+84            android:grantUriPermissions="true" >
+84-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:50:13-47
+85            <meta-data
+85-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:51:13-53:54
+86                android:name="android.support.FILE_PROVIDER_PATHS"
+86-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:52:17-67
+87                android:resource="@xml/file_paths" />
+87-->C:\Users\justi\Desktop\Projet\Project_Sena\app\src\main\AndroidManifest.xml:53:17-51
+88        </provider>
+89        <provider
+89-->[androidx.emoji2:emoji2:1.3.0] C:\Users\justi\.gradle\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+90            android:name="androidx.startup.InitializationProvider"
+90-->[androidx.emoji2:emoji2:1.3.0] C:\Users\justi\.gradle\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+91            android:authorities="com.sena.app.androidx-startup"
+91-->[androidx.emoji2:emoji2:1.3.0] C:\Users\justi\.gradle\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+92            android:exported="false" >
+92-->[androidx.emoji2:emoji2:1.3.0] C:\Users\justi\.gradle\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+93            <meta-data
+93-->[androidx.emoji2:emoji2:1.3.0] C:\Users\justi\.gradle\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+94                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+94-->[androidx.emoji2:emoji2:1.3.0] C:\Users\justi\.gradle\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+95                android:value="androidx.startup" />
+95-->[androidx.emoji2:emoji2:1.3.0] C:\Users\justi\.gradle\caches\8.9\transforms\91dafd708a8ee95ef95fa36639d5817a\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+96            <meta-data
+96-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\justi\.gradle\caches\8.9\transforms\e902c3dc4e89450113db2af2b96c4dc6\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:29:13-31:52
+97                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+97-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\justi\.gradle\caches\8.9\transforms\e902c3dc4e89450113db2af2b96c4dc6\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:30:17-78
+98                android:value="androidx.startup" />
+98-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\justi\.gradle\caches\8.9\transforms\e902c3dc4e89450113db2af2b96c4dc6\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:31:17-49
+99            <meta-data
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+100                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+101                android:value="androidx.startup" />
+101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+102        </provider>
+103
+104        <receiver
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+105            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+106            android:directBootAware="false"
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+107            android:enabled="true"
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+108            android:exported="true"
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+109            android:permission="android.permission.DUMP" >
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+110            <intent-filter>
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+111                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+111-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+111-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+112            </intent-filter>
+113            <intent-filter>
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+114                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+114-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+114-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+115            </intent-filter>
+116            <intent-filter>
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+117                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+118            </intent-filter>
+119            <intent-filter>
+119-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+120                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\justi\.gradle\caches\8.9\transforms\540be8a05d5cf66a6c12ec8c5625a117\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+121            </intent-filter>
+122        </receiver>
+123    </application>
+124
+125</manifest>

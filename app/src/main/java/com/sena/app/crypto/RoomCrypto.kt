@@ -37,6 +37,14 @@ object RoomCrypto {
         return "sena/v1/r/${roomHash(roomCode)}/msg"
     }
 
+    fun derivePresenceTopic(roomCode: String, deviceId: String): String {
+        return "sena/v1/r/${roomHash(roomCode)}/presence/$deviceId"
+    }
+
+    fun derivePresenceWildcardTopic(roomCode: String): String {
+        return "sena/v1/r/${roomHash(roomCode)}/presence/+"
+    }
+
     fun encrypt(plainText: String, roomCode: String): ByteArray {
         val keyBytes = deriveKey(roomCode)
         val iv = ByteArray(GCM_IV_LENGTH).also { SecureRandom().nextBytes(it) }

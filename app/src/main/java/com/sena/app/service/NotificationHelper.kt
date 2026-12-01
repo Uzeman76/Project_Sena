@@ -116,6 +116,12 @@ object NotificationHelper {
                 }
             }
 
+            MessageType.LOCATION -> {
+                val label = message.locationLabel?.ifBlank { null } ?: "T'a partagé sa position"
+                builder.setContentText("📍 $label")
+                builder.setStyle(NotificationCompat.BigTextStyle().bigText("📍 $label"))
+            }
+
             MessageType.TEXT -> {
                 builder.setContentText(message.text)
                 builder.setStyle(NotificationCompat.BigTextStyle().bigText(message.text))

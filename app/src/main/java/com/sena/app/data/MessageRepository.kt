@@ -40,6 +40,9 @@ class MessageRepository(private val context: Context) {
                     }.getOrDefault(MessageType.TEXT)
                     val imgPath = obj.optString("imagePath", "").takeIf { it.isNotBlank() }
                     val mediaPath = obj.optString("mediaPath", "").takeIf { it.isNotBlank() }
+                    val lat = if (obj.has("latitude") && !obj.isNull("latitude")) obj.optDouble("latitude") else null
+                    val lng = if (obj.has("longitude") && !obj.isNull("longitude")) obj.optDouble("longitude") else null
+                    val locLabel = obj.optString("locationLabel", "").takeIf { it.isNotBlank() }
                     list.add(
                         SenaMessage(
                             id = obj.getString("id"),
@@ -50,6 +53,9 @@ class MessageRepository(private val context: Context) {
                             imagePath = imgPath,
                             mediaPath = mediaPath,
                             durationSec = obj.optInt("durationSec", 0),
+                            latitude = lat?.takeIf { !it.isNaN() },
+                            longitude = lng?.takeIf { !it.isNaN() },
+                            locationLabel = locLabel,
                             timestamp = obj.optLong("timestamp", System.currentTimeMillis()),
                             isFromMe = obj.optBoolean("isFromMe", false)
                         )
@@ -127,6 +133,9 @@ class MessageRepository(private val context: Context) {
                     put("imagePath", msg.imagePath ?: "")
                     put("mediaPath", msg.mediaPath ?: "")
                     put("durationSec", msg.durationSec)
+                    if (msg.latitude != null) put("latitude", msg.latitude)
+                    if (msg.longitude != null) put("longitude", msg.longitude)
+                    if (!msg.locationLabel.isNullOrBlank()) put("locationLabel", msg.locationLabel)
                     put("timestamp", msg.timestamp)
                     put("isFromMe", msg.isFromMe)
                 }

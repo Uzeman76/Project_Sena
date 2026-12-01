@@ -29,6 +29,7 @@ class SenaConnectionService : Service() {
         val app = application as SenaApplication
 
         if (action == ACTION_STOP) {
+            app.stopLocationSharing(clearPreference = false)
             app.mqttManager.disconnect()
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
@@ -45,14 +46,21 @@ class SenaConnectionService : Service() {
 
         NotificationHelper.createChannels(this)
         val initialNotif = NotificationHelper.buildServiceNotification(this, roomCode, "Connexion au salon...")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(
-                NotificationHelper.SERVICE_NOTIFICATION_ID,
-                initialNotif,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
-            )
-        } else {
-            startForeground(NotificationHelper.SERVICE_NOTIFICATION_ID, initialNotif)
+        val startedFg = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(
+                    NotificationHelper.SERVICE_NOTIFICATION_ID,
+                    initialNotif,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                )
+            } else {
+                startForeground(NotificationHelper.SERVICE_NOTIFICATION_ID, initialNotif)
+            }
+            true
+        }.getOrDefault(false)
+        if (!startedFg) {
+            stopSelf()
+            return START_NOT_STICKY
         }
 
         app.connectToRoom(roomCode)
@@ -61,7 +69,7 @@ class SenaConnectionService : Service() {
         statusJob = serviceScope.launch {
             app.mqttManager.status.collectLatest { status ->
                 val text = when (status) {
-                    ConnectionStatus.CONNECTED -> "Connecté • Prêt à recevoir des dessins"
+                    ConnectionStatus.CONNECTED -> "Connecté • Salon actif"
                     ConnectionStatus.CONNECTING -> "Connexion en cours..."
                     ConnectionStatus.RECONNECTING -> "Reconnexion en cours..."
                     ConnectionStatus.ERROR -> "Erreur réseau • Nouvelle tentative..."
@@ -92,7 +100,9 @@ class SenaConnectionService : Service() {
                 action = ACTION_START
                 putExtra(EXTRA_ROOM_CODE, roomCode)
             }
-            ContextCompat.startForegroundService(context, intent)
+            runCatching {
+                ContextCompat.startForegroundService(context, intent)
+            }
         }
 
         fun stop(context: Context) {
